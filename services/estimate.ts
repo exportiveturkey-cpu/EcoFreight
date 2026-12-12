@@ -37,9 +37,11 @@ export function estimateRoute(straightLineKm: number, stopCount: number): RouteE
   };
 }
 
-/** "2 ώρ. 15 λ." — duration in Greek, as shown in the UI. */
-export function formatDuration(minutes: number): string {
+/** Duration formatted in Greek, Turkish, or English. */
+export function formatDuration(minutes: number, lang: 'en' | 'tr' | 'el' = 'el'): string {
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
+  if (lang === 'tr') return h > 0 ? `${h} sa. ${m} dk.` : `${m} dk.`;
+  if (lang === 'en') return h > 0 ? `${h}h ${m}m` : `${m}m`;
   return h > 0 ? `${h} ώρ. ${m} λ.` : `${m} λ.`;
 }

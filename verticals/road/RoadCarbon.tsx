@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Translations } from '../../services/i18n';
+import { Language, Translations } from '../../services/i18n';
 import { formatNumber } from '../../services/formatters';
 import { estimateRoute, formatDuration } from '../../services/estimate';
 
@@ -25,7 +25,7 @@ const VEHICLE_LABELS: Record<VehicleKey, keyof Translations> = {
 export const calculateRoadEmissionsKg = (vehicle: VehicleKey, distanceKm: number): number =>
   parseFloat((distanceKm * ROAD_FACTORS[vehicle]).toFixed(1));
 
-const RoadCarbon = ({ t }: { t: Translations }) => {
+const RoadCarbon = ({ t, lang = 'en' }: { t: Translations; lang?: Language }) => {
   const [vehicle, setVehicle] = useState<VehicleKey>('van');
   const [distanceKm, setDistanceKm] = useState(100);
   const emissionsKg = calculateRoadEmissionsKg(vehicle, distanceKm);
@@ -64,7 +64,7 @@ const RoadCarbon = ({ t }: { t: Translations }) => {
 
       <div className="text-sm text-slate-700 space-y-1">
         <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{t.routeEstimate}</p>
-        <p>{formatDuration(route.minutes)} · {formatNumber(route.litres, 1)} l · {formatNumber(route.fuelCost, 2)} €</p>
+        <p>{formatDuration(route.minutes, lang)} · {formatNumber(route.litres, 1)} l · {formatNumber(route.fuelCost, 2)} €</p>
       </div>
 
       <p className="text-[11px] text-slate-500">{t.indicativeFactors}</p>

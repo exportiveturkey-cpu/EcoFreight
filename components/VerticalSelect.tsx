@@ -4,23 +4,50 @@ import { Language, translations } from '../services/i18n';
 
 interface VerticalSelectProps {
   lang: Language;
+  onLangChange?: (lang: Language) => void;
   onSelect: (vertical: 'maritime' | 'road') => void;
 }
 
-const VerticalSelect: React.FC<VerticalSelectProps> = ({ lang, onSelect }) => {
+const VerticalSelect: React.FC<VerticalSelectProps> = ({ lang, onLangChange, onSelect }) => {
   const t = translations[lang] || translations.en;
   const [hovered, setHovered] = useState<'maritime' | 'road' | null>(null);
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-[#080e14] overflow-hidden">
-      {/* Top bar — logo centered across both panels */}
-      <header className="absolute top-0 left-0 right-0 z-20 flex items-center justify-center py-8 px-6">
+      {/* Top bar — logo centered with optional language switcher */}
+      <header className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between py-6 px-6 md:px-10">
+        <div className="w-28 hidden sm:block" />
         <div className="flex items-center gap-3">
           <div className="bg-emerald-500 p-2 rounded-xl shadow-lg shadow-emerald-500/30">
             <Leaf className="text-white w-5 h-5" />
           </div>
           <span className="font-black text-2xl text-white tracking-tight">EcoFreight</span>
         </div>
+        {onLangChange ? (
+          <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 backdrop-blur-md">
+            {([
+              { id: 'en', label: '🇬🇧 EN', title: 'English' },
+              { id: 'el', label: '🇬🇷 ΕΛ', title: 'Ελληνικά' },
+              { id: 'tr', label: '🇹🇷 TR', title: 'Türkçe' },
+            ] as const).map(opt => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => onLangChange(opt.id)}
+                title={opt.title}
+                className={`px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase transition-all ${
+                  lang === opt.id
+                    ? 'bg-emerald-500 text-white shadow-sm shadow-emerald-500/30'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="w-28 hidden sm:block" />
+        )}
       </header>
 
       {/* Split panels */}
@@ -36,7 +63,7 @@ const VerticalSelect: React.FC<VerticalSelectProps> = ({ lang, onSelect }) => {
             transition: 'flex 0.55s cubic-bezier(0.65,0,0.35,1)',
           }}
           className="relative group text-left overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-          aria-label="Επιλογή κατηγορίας: Maritime"
+          aria-label={t.verticalMaritime}
         >
           {/* Ocean gradient background */}
           <div
@@ -89,7 +116,7 @@ const VerticalSelect: React.FC<VerticalSelectProps> = ({ lang, onSelect }) => {
             {/* Label */}
             <div className="mb-3">
               <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-400/70">
-                {lang === 'el' ? 'Κατηγορία' : 'Vertical'} 01
+                {lang === 'el' ? 'Κατηγορία' : lang === 'tr' ? 'Modül' : 'Vertical'} 01
               </span>
             </div>
 
@@ -128,7 +155,7 @@ const VerticalSelect: React.FC<VerticalSelectProps> = ({ lang, onSelect }) => {
             transition: 'flex 0.55s cubic-bezier(0.65,0,0.35,1)',
           }}
           className="relative group text-left overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-          aria-label="Επιλογή κατηγορίας: Road"
+          aria-label={t.verticalRoad}
         >
           {/* Road/asphalt gradient */}
           <div
@@ -178,7 +205,7 @@ const VerticalSelect: React.FC<VerticalSelectProps> = ({ lang, onSelect }) => {
 
             <div className="mb-3">
               <span className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-400/70">
-                {lang === 'el' ? 'Κατηγορία' : 'Vertical'} 02
+                {lang === 'el' ? 'Κατηγορία' : lang === 'tr' ? 'Modül' : 'Vertical'} 02
               </span>
             </div>
 
